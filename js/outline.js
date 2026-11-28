@@ -10,12 +10,15 @@ const closePanels = () => document.body.classList.remove('show-outline', 'show-i
 const LAYOUT_KEY = 'plan-knigi-layout';
 const OW_DEF = 240,
   PW_DEF = 300;
+const MW_DEF = 860,
+  MW_MIN = 560,
+  MW_MAX = 1600; /* ширина рабочей области: 0 означает «на всю ширину» */
 const OW_MIN = 180,
   OW_MAX = 520,
   PW_MIN = 240,
   PW_MAX = 560;
 const layout = (() => {
-  const d = { ow: OW_DEF, pw: PW_DEF, ho: false, hi: false };
+  const d = { ow: OW_DEF, pw: PW_DEF, mw: MW_DEF, ho: false, hi: false };
   try {
     return Object.assign(d, JSON.parse(localStorage.getItem(LAYOUT_KEY) || 'null') || {});
   } catch (e) {
@@ -30,10 +33,13 @@ const saveLayout = () => {
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 layout.ow = clamp(+layout.ow || OW_DEF, OW_MIN, OW_MAX);
 layout.pw = clamp(+layout.pw || PW_DEF, PW_MIN, PW_MAX);
+layout.mw = layout.mw === 0 ? 0 : clamp(+layout.mw || MW_DEF, MW_MIN, MW_MAX);
 
 function applyLayout() {
   rootEl.style.setProperty('--ow', layout.ow + 'px');
   rootEl.style.setProperty('--pw', layout.pw + 'px');
+  rootEl.style.setProperty('--mw', layout.mw ? layout.mw + 'px' : '100%');
+  rootEl.style.setProperty('--mwx', layout.mw ? layout.mw + 64 + 'px' : '100%');
   rootEl.classList.toggle('lo-off', !!layout.ho);
   rootEl.classList.toggle('li-off', !!layout.hi);
   const ob = document.getElementById('obtn'),
@@ -49,6 +55,13 @@ function applyLayout() {
     rp = document.getElementById('rzp');
   ro.setAttribute('aria-valuenow', layout.ow);
   rp.setAttribute('aria-valuenow', layout.pw);
+}
+
+/* Ширина рабочей области (блоков): число от 560 до 1600 px или 0 — на всю ширину. */
+function setContentWidth(v) {
+  layout.mw = v === 0 ? 0 : clamp(Math.round(v), MW_MIN, MW_MAX);
+  saveLayout();
+  applyLayout();
 }
 
 function togglePanelDesktop(which) {

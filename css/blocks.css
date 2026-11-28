@@ -62,7 +62,7 @@
   margin-top: 6px;
 }
 main {
-  max-width: 860px;
+  max-width: var(--mw, 860px);
   margin: 0 auto;
   padding: 20px 20px 60px;
 }
@@ -84,9 +84,9 @@ main {
   cursor: pointer;
 }
 .sure {
-  background: #d9534f !important;
+  background: var(--dng) !important;
   color: #fff !important;
-  border-color: #d9534f !important;
+  border-color: var(--dng) !important;
 }
 .ed {
   outline: none;
@@ -149,11 +149,11 @@ main {
 }
 .w-r {
   background: rgba(220, 60, 60, 0.14);
-  border-color: #d9534f;
+  border-color: var(--dng);
 }
 .w-i {
-  background: rgba(107, 91, 210, 0.14);
-  border-color: #6b5bd2;
+  background: color-mix(in srgb, var(--ac) 14%, transparent);
+  border-color: var(--ac);
 }
 .w-o {
   background: rgba(50, 170, 90, 0.15);
@@ -167,9 +167,8 @@ main {
 .card {
   background: var(--card);
   border: 1px solid var(--bd);
-  border-radius: 12px;
-  padding: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border-radius: var(--r2);
+  padding: 14px;
 }
 .cx {
   float: right;
@@ -177,7 +176,7 @@ main {
   gap: 4px;
 }
 .ct {
-  font-weight: 650;
+  font-weight: 700;
   margin-bottom: 6px;
 }
 .cb {
@@ -198,9 +197,9 @@ main {
   align-items: start;
 }
 .ak {
-  color: var(--ac);
+  color: var(--mut);
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 500;
   padding-top: 2px;
 }
 .av {
@@ -368,11 +367,11 @@ main {
   cursor: grab;
 }
 .tools .ib.del:hover {
-  background: rgba(217, 83, 79, 0.14);
-  color: #d9534f;
+  background: color-mix(in srgb, var(--dng) 14%, transparent);
+  color: var(--dng);
 }
 .tools .ib.sure {
-  background: #d9534f !important;
+  background: var(--dng) !important;
   color: #fff !important;
 }
 .tools .anc-l {
@@ -389,7 +388,7 @@ main {
   color: var(--mut);
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--sh1);
 }
 .tools .anc-l input {
   margin: 0;

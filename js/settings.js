@@ -109,33 +109,92 @@ function openSettings() {
     };
   const box = h('div', { class: 'box' }, h('h3', {}, '⚙ Настройки'));
   /* оформление */
-  const grid = h('div', { class: 'thg' }),
-    paint = () => {
-      const cur = getTheme();
-      [...grid.children].forEach(b => b.classList.toggle('on', b.dataset.t === cur));
-    };
-  THEMES.forEach(t =>
-    grid.append(
-      h(
-        'button',
-        {
-          class: 'thb',
-          type: 'button',
-          'data-t': t[0],
-          on: {
-            click: () => {
-              setTheme(t[0]);
-              paint();
+  const paint = () => {
+    const cur = getTheme();
+    box.querySelectorAll('.thb').forEach(b => b.classList.toggle('on', b.dataset.t === cur));
+  };
+  box.append(h('div', { class: 'mh' }, 'Цвет оформления'));
+  [
+    ['auto', ''],
+    ['light', 'Светлые'],
+    ['dark', 'Тёмные']
+  ].forEach(([g, title]) => {
+    if (title) box.append(h('p', { class: 'sett-note' }, title));
+    const grid = h('div', { class: 'thg' });
+    THEMES.filter(t => t[1] === g).forEach(t =>
+      grid.append(
+        h(
+          'button',
+          {
+            class: 'thb',
+            type: 'button',
+            'data-t': t[0],
+            on: {
+              click: () => {
+                setTheme(t[0]);
+                paint();
+              }
             }
-          }
-        },
-        h('i', { style: 'background:' + t[3] }),
-        t[1] + ' ' + t[2]
+          },
+          h('i', { style: 'background:' + t[3] }),
+          t[2]
+        )
       )
-    )
-  );
+    );
+    box.append(grid);
+  });
   paint();
-  box.append(h('div', { class: 'mh' }, 'Оформление'), grid);
+  /* ширина рабочей области */
+  box.append(h('div', { class: 'mh' }, 'Ширина рабочей области'));
+  const mwRange = h('input', {
+      type: 'range',
+      class: 'mwr',
+      min: MW_MIN,
+      max: MW_MAX,
+      step: 20,
+      'aria-label': 'Ширина рабочей области'
+    }),
+    mwLbl = h('p', { class: 'sett-note' }, '');
+  const mwPaint = () => {
+    mwLbl.textContent = layout.mw ? layout.mw + ' px' : 'на всю ширину окна';
+    mwRange.value = layout.mw || MW_MAX;
+    box.querySelectorAll('.mwb').forEach(b => b.classList.toggle('on', +b.dataset.w === layout.mw));
+  };
+  mwRange.addEventListener('input', () => {
+    setContentWidth(+mwRange.value);
+    mwPaint();
+  });
+  box.append(
+    h(
+      'div',
+      { class: 'thg' },
+      ...[
+        ['Узкая', 700],
+        ['Обычная', MW_DEF],
+        ['Широкая', 1100],
+        ['На всю ширину', 0]
+      ].map(([l, w]) =>
+        h(
+          'button',
+          {
+            class: 'thb mwb',
+            type: 'button',
+            'data-w': w,
+            on: {
+              click: () => {
+                setContentWidth(w);
+                mwPaint();
+              }
+            }
+          },
+          l
+        )
+      )
+    ),
+    mwRange,
+    mwLbl
+  );
+  mwPaint();
   /* аккаунт */
   box.append(h('div', { class: 'mh' }, 'Аккаунт'));
   if (G.ready && conn())

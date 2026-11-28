@@ -10,7 +10,7 @@ body.mm .blk.anc::before {
   display: none;
 }
 body:not(.read) main {
-  max-width: 924px;
+  max-width: var(--mwx, 924px);
   padding-right: 92px;
 }
 body:not(.read) .grp {
