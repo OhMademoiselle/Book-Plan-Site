@@ -194,7 +194,7 @@ const R = {
     );
   },
   cards: b => {
-    const g = h('div', { class: 'grid' });
+    const g = h('div', { class: 'grid', style: cardGridStyle(b.cw) });
     b.cards.forEach((c, i) => {
       const cd = h(
         'div',
@@ -213,6 +213,12 @@ const R = {
       );
       cd.firstChild.prepend(dh(b.cards, i, cd));
       dnd(cd, b.cards, i, true);
+      const rz = h('div', {
+        class: 'crz',
+        title: 'Потяните, чтобы изменить ширину карточек (двойной щелчок — по умолчанию)'
+      });
+      cardResize(rz, cd, g, b);
+      cd.append(rz);
       g.append(cd);
     });
     return h(

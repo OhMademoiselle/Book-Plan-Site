@@ -91,3 +91,7 @@ body.read .irs,
 body.mm .irs {
   display: none;
 }
+
+body.read .crz {
+  display: none;
+}

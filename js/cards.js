@@ -154,3 +154,56 @@ function attrsUI(b, c, ci) {
   );
   return wrap;
 }
+
+/* ---- ширина карточек: тянется за правый край любой карточки, действует на все карточки блока ---- */
+const CARD_W_MIN = 160,
+  CARD_W_MAX = 900;
+const cardGridCols = w => 'repeat(auto-fill, minmax(' + w + 'px, ' + w + 'px))';
+const cardGridStyle = w =>
+  w ? 'grid-template-columns:' + cardGridCols(w) + ';justify-content:start' : '';
+
+function cardResize(handle, card, grid, b) {
+  let startX = 0,
+    startW = 0,
+    w = 0,
+    dragging = false;
+  const apply = v => {
+    w = Math.round(Math.max(CARD_W_MIN, Math.min(CARD_W_MAX, grid.clientWidth || CARD_W_MAX, v)));
+    grid.style.gridTemplateColumns = cardGridCols(w);
+    grid.style.justifyContent = 'start';
+  };
+  handle.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    dragging = true;
+    w = 0;
+    startX = e.clientX;
+    startW = card.getBoundingClientRect().width;
+    try {
+      handle.setPointerCapture(e.pointerId);
+    } catch (x) {}
+    handle.classList.add('drag');
+    document.body.classList.add('resizing');
+  });
+  handle.addEventListener('pointermove', e => {
+    if (dragging) apply(startW + e.clientX - startX);
+  });
+  const end = () => {
+    if (!dragging) return;
+    dragging = false;
+    handle.classList.remove('drag');
+    document.body.classList.remove('resizing');
+    if (w) {
+      b.cw = w;
+      commit();
+    }
+  };
+  handle.addEventListener('pointerup', end);
+  handle.addEventListener('pointercancel', end);
+  handle.addEventListener('dblclick', () => {
+    delete b.cw;
+    grid.style.gridTemplateColumns = '';
+    grid.style.justifyContent = '';
+    commit();
+  });
+}

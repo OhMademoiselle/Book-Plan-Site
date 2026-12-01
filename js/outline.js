@@ -43,14 +43,15 @@ function applyLayout() {
   rootEl.classList.toggle('lo-off', !!layout.ho);
   rootEl.classList.toggle('li-off', !!layout.hi);
   const ob = document.getElementById('obtn'),
-    pb = document.getElementById('pbtn');
-  if (isWide()) {
-    ob.setAttribute('aria-pressed', String(!layout.ho));
-    pb.setAttribute('aria-pressed', String(!layout.hi));
-  } else {
-    ob.removeAttribute('aria-pressed');
-    pb.removeAttribute('aria-pressed');
-  }
+    tab = document.getElementById('itab');
+  if (isWide()) ob.setAttribute('aria-pressed', String(!layout.ho));
+  else ob.removeAttribute('aria-pressed');
+  /* стрелка у границы панели «Свойства»: › скрывает панель, ‹ показывает */
+  tab.textContent = layout.hi ? '‹' : '›';
+  tab.setAttribute('aria-expanded', String(!layout.hi));
+  const tt = layout.hi ? 'Показать свойства' : 'Скрыть свойства';
+  tab.title = tt;
+  tab.setAttribute('aria-label', tt);
   const ro = document.getElementById('rzo'),
     rp = document.getElementById('rzp');
   ro.setAttribute('aria-valuenow', layout.ow);
@@ -317,7 +318,7 @@ const togglePanel = cls => {
 };
 document.getElementById('obtn').onclick = () =>
   isWide() ? togglePanelDesktop('o') : togglePanel('show-outline');
-document.getElementById('pbtn').onclick = () => togglePanelDesktop('i');
+document.getElementById('itab').onclick = () => togglePanelDesktop('i');
 document.getElementById('fbtn').onclick = () => togglePanel('show-insp');
 document.querySelectorAll('.pcl').forEach(b => {
   b.onclick = () => {

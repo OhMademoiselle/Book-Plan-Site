@@ -165,6 +165,7 @@ main {
   gap: 12px;
 }
 .card {
+  position: relative;
   background: var(--card);
   border: 1px solid var(--bd);
   border-radius: var(--r2);
@@ -434,4 +435,40 @@ main {
   color: var(--mut);
   text-align: center;
   font-size: 14px;
+}
+
+/* ручка у правого края карточки: тянешь, и ширина всех карточек блока меняется */
+.crz {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  right: -7px;
+  width: 14px;
+  z-index: 2;
+  cursor: col-resize;
+  touch-action: none;
+}
+.crz::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  width: 4px;
+  height: 36px;
+  margin-top: -18px;
+  border-radius: 4px;
+  background: var(--bd);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.card:hover .crz::after,
+.crz:hover::after,
+.crz.drag::after {
+  opacity: 1;
+  background: var(--ac);
+}
+@media (hover: none) {
+  .crz::after {
+    opacity: 0.7;
+  }
 }
